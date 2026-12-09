@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-192819-1C76-EliahouEtAlBuchweitzUniversalRealization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite set $T\\subseteq\\{2,3,\\ldots\\}$, including $T=\\varnothing$, does there exist a numerical semigroup $S\\subseteq\\mathbb{N}_0$ whose gapset $G=\\mathbb{N}_0\\setminus S$ satisfies $\\mathcal{B}(G)=T$? Such a gapset also realizes the finite-subset formulation of Question 4.3.",
+          "title": "Universal realization of Buchweitz sets by numerical semigroup gapsets (Eliahou et al., Question 4.3)",
+          "value": "The realization question asks which finite patterns can occur among the sum orders at which a gapset violates the Buchweitz inequality for Weierstrass semigroups."
+        },
+        "zh": {
+          "statement": "对每个有限集 $T\\subseteq\\{2,3,\\ldots\\}$，包括 $T=\\varnothing$，是否存在数值半群 $S\\subseteq\\mathbb{N}_0$，使其缺口集 $G=\\mathbb{N}_0\\setminus S$ 满足 $\\mathcal{B}(G)=T$？这样的缺口集也满足问题 4.3 中对一般有限子集的要求。",
+          "title": "数值半群缺口集的 Buchweitz 集的普遍实现（Eliahou 等，问题 4.3）",
+          "value": "若缺口集的某一重和集违反 Buchweitz 不等式，对应的重数就属于 Buchweitz 集。这一问题询问这些重数可以组成哪些有限集合。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shalom Eliahou",
+          "Juan Ignacio García-García",
+          "Daniel Marín-Aragón",
+          "Alberto Vigneron-Tenorio"
+        ],
+        "locator": "§4, Question 4.3, printed p. 12. Numerical semigroup gapset formulation.",
+        "path": "README.md",
+        "prior_credit": "The cited TrureTuring theorem realizes each eligible finite target, including the empty set, by a depth-two numerical semigroup with conductor above any prescribed bound. Its gapset gives the witness for both formulations of Question 4.3.",
+        "revision": "bbda2ad407517d4812e2416cb389b161b52e1ea5",
+        "sha256": "66ac04450e6f31479ff9845f69a927c405adeede914958bb5474ab581363271e"
+      },
+      "state": "preparing",
+      "target_digest": "e9b05abfc3282a1d981a7973a604b31d0aaacaecc695481a21b6ab63f1e60966"
+    }
+  }
 }
