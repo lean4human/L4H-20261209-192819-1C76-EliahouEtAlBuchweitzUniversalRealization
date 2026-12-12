@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite set $T\\subseteq\\{2,3,\\ldots\\}$, including $T=\\varnothing$",
+      "id": "eligible-target",
+      "lean_fragment": "∀ T : Set ℕ, T.Finite → T ⊆ Set.Ici 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist a numerical semigroup $S\\subseteq\\mathbb{N}_0$ whose gapset $G=\\mathbb{N}_0\\setminus S$",
+      "id": "finite-gapset",
+      "lean_fragment": "∃ (S : AddSubmonoid ℕ) (G : Finset ℕ),\n      (G : Set ℕ) = (S : Set ℕ)ᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfies $\\mathcal{B}(G)=T$? Such a gapset also realizes the finite-subset formulation of Question 4.3.",
+      "id": "exact-realization",
+      "lean_fragment": "EliahouBuchweitz.buchweitzSet G = T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For finite $A\\subseteq\\mathbb{N}_0$ and $n\\ge 1$, $nA$ consists of the distinct sums of exactly $n$ elements of $A$, with repetitions allowed among the summands. Set\n\n$$\\beta_A(n)=|nA|-(2n-1)(|A|-1),\\qquad \\mathcal{B}(A)=\\{n\\in\\mathbb{N}_0\\mid n\\ge 2,\\ \\beta_A(n)>0\\}.$$",
+      "id": "sumset-and-excess",
+      "lean_fragment": "def EliahouBuchweitz.beta (A : Finset ℕ) (n : ℕ) : ℤ :=\n  ((n • A).card : ℤ) - (2 * (n : ℤ) - 1) * ((A.card : ℤ) - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\beta_A(n)=|nA|-(2n-1)(|A|-1),\\qquad \\mathcal{B}(A)=\\{n\\in\\mathbb{N}_0\\mid n\\ge 2,\\ \\beta_A(n)>0\\}.$$",
+      "id": "positive-support",
+      "lean_fragment": "def EliahouBuchweitz.buchweitzSet (A : Finset ℕ) : Set ℕ :=\n  {n | 2 ≤ n ∧ 0 < EliahouBuchweitz.beta A n}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bbda2ad407517d4812e2416cb389b161b52e1ea5",
+  "reading": {
+    "en": {
+      "contribution": "The proposition asks for a numerical semigroup whose gapset has positive excess precisely at the prescribed finite set of eligible orders. The same gapset supplies a finite subset of the nonnegative integers for the general formulation.",
+      "credit": "Shalom Eliahou, Juan Ignacio García-García, Daniel Marín-Aragón and Alberto Vigneron-Tenorio posed the question. Trureturing contributors proved that every eligible finite set is realized by a depth two numerical semigroup with arbitrarily large conductor.",
+      "motivation": "If the gapset of a numerical semigroup has positive Buchweitz excess at a sum order of at least two, the semigroup cannot be Weierstrass. The authors ask which finite patterns of such orders can occur.",
+      "statement": "For every finite set $T\\subseteq\\{2,3,\\ldots\\}$, including $T=\\varnothing$, does there exist a numerical semigroup $S\\subseteq\\mathbb{N}_0$ whose gapset $G=\\mathbb{N}_0\\setminus S$ satisfies $\\mathcal{B}(G)=T$? Such a gapset also realizes the finite-subset formulation of Question 4.3.",
+      "title": "Universal realization of Buchweitz sets by numerical semigroup gapsets (Eliahou et al., Question 4.3)"
+    },
+    "zh": {
+      "contribution": "命题询问对任意给定的有限阶数集合，能否找到一个数值半群，使缺口集的超额在且仅在给定集合中的阶数为正。这个缺口集本身也是非负整数的有限子集，因而同时回答原题的一般表述。",
+      "credit": "原问题由 Shalom Eliahou、Juan Ignacio García-García、Daniel Marín-Aragón 和 Alberto Vigneron-Tenorio 提出。Trureturing 贡献者证明每个合条件的有限集合都可由深度为二且导子可任意大的数值半群实现。",
+      "motivation": "若数值半群的缺口集在某个至少为二的求和阶数上有正的 Buchweitz 超额，该半群就不能是 Weierstrass 半群。原作者询问这些阶数可以组成哪些有限集合。",
+      "statement": "对每个有限集 $T\\subseteq\\{2,3,\\ldots\\}$，包括 $T=\\varnothing$，是否存在数值半群 $S\\subseteq\\mathbb{N}_0$，使其缺口集 $G=\\mathbb{N}_0\\setminus S$ 满足 $\\mathcal{B}(G)=T$？这样的缺口集也满足问题 4.3 中对一般有限子集的要求。",
+      "title": "数值半群缺口集的 Buchweitz 集的普遍实现（Eliahou 等，问题 4.3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-192819-1C76-EliahouEtAlBuchweitzUniversalRealization",
+  "review_scope": {
+    "boundary_cases": "The empty set and eligible singleton targets are allowed. Zero belongs to every witness semigroup, and orders zero and one and orders of zero excess lie outside the support.",
+    "correspondence": {
+      "conclusion": "The Buchweitz set of the full gapset equals the prescribed set. Every prescribed index belongs to that support, and every member of the support belongs to the prescribed set.",
+      "correspondence": "The additive submonoid supplies closure and zero, while the finite set equal to its complement supplies cofiniteness. Pointwise finset addition and signed integer arithmetic encode the excess. The membership test and exact equality encode the positive support.",
+      "definitions": "Section One defines a numerical semigroup and its gapset. Definition One point One and Notation One point Two define the signed excess and its positive support. Section Two defines the iterated sumset and Definition Three point One applies the support to the gapset.",
+      "hypotheses": "The target set is finite and every member is at least two. The witness is an additive submonoid of the nonnegative integers whose entire complement is finite.",
+      "reviewer": "site-review-YU8swbAda7ybmwcQuxUstnQC2gvCU43OKzRbndmNac4",
+      "scope": "The target formalizes the explicitly asked gapset formulation. A gapset is itself a finite set of nonnegative integers and therefore also answers the general formulation affirmatively. The adjacent questions on intervals and unimodality have their own conclusions.",
+      "source_statement": "Section Four, Question Four point Three, on printed page twelve of arXiv version two asks whether each finite set of sum orders from two onward can be realized by a finite subset of the nonnegative integers, and specifically by a numerical semigroup gapset."
+    },
+    "dependencies": "The target uses Mathlib sets, natural numbers, additive submonoids, pointwise finite sumsets and signed integer arithmetic. The later Trureturing theorem supplies the separate affirmative proof.",
+    "domains": "The target indices, semigroup elements and gapset elements are nonnegative integers. The signed excess takes integer values, and every index considered for support is at least two.",
+    "nonvacuity": "The empty set and the singleton with member two satisfy the target premises. The paper gives an empty support in Example One point Four and a gapset with excess positive at order two in its Buchweitz example.",
+    "preparer": "site-publication-bbda2ad407517d4812e2416cb389b161b52e1ea5",
+    "reviewer": "site-review-YU8swbAda7ybmwcQuxUstnQC2gvCU43OKzRbndmNac4",
+    "source_sha256": "66ac04450e6f31479ff9845f69a927c405adeede914958bb5474ab581363271e",
+    "target_digest": "e9b05abfc3282a1d981a7973a604b31d0aaacaecc695481a21b6ab63f1e60966"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shalom Eliahou",
+      "Juan Ignacio García-García",
+      "Daniel Marín-Aragón",
+      "Alberto Vigneron-Tenorio"
+    ],
+    "locator": "§4, Question 4.3, printed p. 12. Numerical semigroup gapset formulation.",
+    "path": "README.md",
+    "prior_credit": "The cited TrureTuring theorem realizes each eligible finite target, including the empty set, by a depth-two numerical semigroup with conductor above any prescribed bound. Its gapset gives the witness for both formulations of Question 4.3.",
+    "revision": "bbda2ad407517d4812e2416cb389b161b52e1ea5",
+    "sha256": "66ac04450e6f31479ff9845f69a927c405adeede914958bb5474ab581363271e"
+  },
+  "source_digest": "66ac04450e6f31479ff9845f69a927c405adeede914958bb5474ab581363271e",
+  "sources": {
+    "README.md": {
+      "sha256": "66ac04450e6f31479ff9845f69a927c405adeede914958bb5474ab581363271e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Pointwise\n\n/-- The signed excess of the n-fold sumset in Definition 1.1. -/\ndef EliahouBuchweitz.beta (A : Finset ℕ) (n : ℕ) : ℤ :=\n  ((n • A).card : ℤ) - (2 * (n : ℤ) - 1) * ((A.card : ℤ) - 1)\n\n/-- The positive support on indices at least two in Notation 1.2. -/\ndef EliahouBuchweitz.buchweitzSet (A : Finset ℕ) : Set ℕ :=\n  {n | 2 ≤ n ∧ 0 < EliahouBuchweitz.beta A n}\n\n/-- Question 4.3 of arXiv:2011.09187v2 in its numerical semigroup gapset form. -/\ndef wishpool_target_prop : Prop :=\n  ∀ T : Set ℕ, T.Finite → T ⊆ Set.Ici 2 →\n    ∃ (S : AddSubmonoid ℕ) (G : Finset ℕ),\n      (G : Set ℕ) = (S : Set ℕ)ᶜ ∧ EliahouBuchweitz.buchweitzSet G = T\n",
+    "state": "preparing",
+    "target_digest": "e9b05abfc3282a1d981a7973a604b31d0aaacaecc695481a21b6ab63f1e60966"
+  },
+  "target_id": "proposition"
+}
