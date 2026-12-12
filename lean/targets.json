@@ -24,6 +24,30 @@
           "value": "若缺口集的某一重和集违反 Buchweitz 不等式，对应的重数就属于 Buchweitz 集。这一问题询问这些重数可以组成哪些有限集合。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty set and eligible singleton targets are allowed. Zero belongs to every witness semigroup, and orders zero and one and orders of zero excess lie outside the support.",
+        "correspondence": {
+          "conclusion": "The Buchweitz set of the full gapset equals the prescribed set. Every prescribed index belongs to that support, and every member of the support belongs to the prescribed set.",
+          "correspondence": "The additive submonoid supplies closure and zero, while the finite set equal to its complement supplies cofiniteness. Pointwise finset addition and signed integer arithmetic encode the excess. The membership test and exact equality encode the positive support.",
+          "definitions": "Section One defines a numerical semigroup and its gapset. Definition One point One and Notation One point Two define the signed excess and its positive support. Section Two defines the iterated sumset and Definition Three point One applies the support to the gapset.",
+          "hypotheses": "The target set is finite and every member is at least two. The witness is an additive submonoid of the nonnegative integers whose entire complement is finite.",
+          "reviewer": "site-review-YU8swbAda7ybmwcQuxUstnQC2gvCU43OKzRbndmNac4",
+          "scope": "The target formalizes the explicitly asked gapset formulation. A gapset is itself a finite set of nonnegative integers and therefore also answers the general formulation affirmatively. The adjacent questions on intervals and unimodality have their own conclusions.",
+          "source_statement": "Section Four, Question Four point Three, on printed page twelve of arXiv version two asks whether each finite set of sum orders from two onward can be realized by a finite subset of the nonnegative integers, and specifically by a numerical semigroup gapset."
+        },
+        "dependencies": "The target uses Mathlib sets, natural numbers, additive submonoids, pointwise finite sumsets and signed integer arithmetic. The later Trureturing theorem supplies the separate affirmative proof.",
+        "domains": "The target indices, semigroup elements and gapset elements are nonnegative integers. The signed excess takes integer values, and every index considered for support is at least two.",
+        "evidence": {
+          "audit_sha256": "a94c170409c86c6d0061c08a9a61eb590cfebef7f82d54ab10ba4b88f74383fe",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a756a18a233aa8fe2c93d7145e271b62d58656e7bf1e3fd0d4e86e212d1c7b29"
+        },
+        "nonvacuity": "The empty set and the singleton with member two satisfy the target premises. The paper gives an empty support in Example One point Four and a gapset with excess positive at order two in its Buchweitz example.",
+        "preparer": "site-publication-bbda2ad407517d4812e2416cb389b161b52e1ea5",
+        "reviewer": "site-review-YU8swbAda7ybmwcQuxUstnQC2gvCU43OKzRbndmNac4",
+        "source_sha256": "66ac04450e6f31479ff9845f69a927c405adeede914958bb5474ab581363271e",
+        "target_digest": "e9b05abfc3282a1d981a7973a604b31d0aaacaecc695481a21b6ab63f1e60966"
+      },
       "source": {
         "authors": [
           "Shalom Eliahou",
@@ -37,7 +61,7 @@
         "revision": "bbda2ad407517d4812e2416cb389b161b52e1ea5",
         "sha256": "66ac04450e6f31479ff9845f69a927c405adeede914958bb5474ab581363271e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e9b05abfc3282a1d981a7973a604b31d0aaacaecc695481a21b6ab63f1e60966"
     }
   }
